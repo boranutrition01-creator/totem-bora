@@ -2521,8 +2521,8 @@ const R = {
     sensivel:'Estômago sensível: goles pequenos e frequentes.',
     depoisAgua:'Beba água nas horas seguintes.',
     depoisFluy:'Se suou muito: 1 sachê de FLUY.',
-    testar:'Teste o FLUY em 2 treinos longos antes da prova.',
-    nadaNovo:'Nada de novo no dia da prova.',
+    primeiraVez:'Primeira vez com carbo na prova: comece com goles pequenos.',
+    softflask:'Leve o FLUY já diluído na garrafa soft flask. Se der, congele na véspera.',
     creadisc:'Treinos: CREADISC, 2 pastilhas = 3.300 mg de creatina. A creatina auxilia no aumento do desempenho físico durante exercícios repetidos de curta duração e alta intensidade.',
     rotulo:'Consuma conforme o rótulo.',
     aviso:'Sugestão geral para adultos saudáveis. Não substitui orientação individual de nutricionista.'
@@ -2635,9 +2635,10 @@ function plan(a){
   if(n)durante.push(`FLUY no lugar do gel: ${n} sachê${n>1?'s':''}, aos ${times.map(t=>(t<60?t+' min':(t%60?Math.floor(t/60)+'h'+String(t%60).padStart(2,'0'):t/60+'h'))+` (km ${Math.max(1,Math.round(t/dur*P.km))})`).join(', ').replace(/, ([^,]*)$/,' e $1')}.`,`Somando: ${n*R.fluyCarbo} g de carboidratos e ${(n*R.fluySodio).toLocaleString('pt-BR')} mg de sódio, o carbo de cerca de ${g} ${g>1?'géis comuns':'gel comum'} (${R.gelCarbo[0]} a ${R.gelCarbo[1]} g cada).`);
   if(a.estomago==='sensivel'&&n)durante.push(T.sensivel);
   const depois=[T.depoisAgua];if(posF)depois.push(T.depoisFluy);
-  const dicas=[];if(n&&a.carbo==='nunca')dicas.push(T.testar);dicas.push(T.nadaNovo);
+  const dicas=[];if(n)dicas.push(T.softflask);if(n&&a.carbo==='nunca'&&a.estomago!=='sensivel')dicas.push(T.primeiraVez);
   const total=n+(preF?1:0)+(posF?1:0);
   const kit=[];if(total)kit.push(`FLUY: ${total} sachê${total>1?'s':''} na prova (a caixa tem ${R.fluyPorCaixa}).`);
+  if(n)kit.push('Squeeze Soft Flask BORA 500 ml para levar o FLUY.');
   if(a.cafe==='sim')kit.push('VÂMO 2.0: 1 dose antes da largada.');
   if(a.obj!=='completar')kit.push(T.creadisc);
   const objT={completar:'completar bem',melhorar:'melhorar seu tempo',recorde:'bater seu recorde'}[a.obj];
@@ -2649,7 +2650,7 @@ function receiptHTML(a,p,withQr){
   return `<div class="strip"><div class="c t">BORA NUTRITION</div><div class="c">ESTRATÉGIA DE PROVA</div>
   <div class="c" style="margin-top:8px"><b>${esc(a.nome)}</b><br>${esc(p.prova)} · ${esc(p.faixa)} · ${esc(p.climaT)}</div>
   <div class="h">ANTES</div>${L(p.antes)}<div class="h">DURANTE</div>${L(p.durante)}<div class="h">DEPOIS</div>${L(p.depois)}
-  <div class="h">DICAS</div>${L(p.dicas)}${p.kit.length?`<div class="h">SEU KIT</div>${L(p.kit)}`:''}
+  ${p.dicas.length?`<div class="h">DICAS</div>${L(p.dicas)}`:''}${p.kit.length?`<div class="h">SEU KIT</div>${L(p.kit)}`:''}
   <div class="cup">${C.cupom?`CUPOM ${esc(C.cupom)}`:'CUPOM: A DEFINIR'}${C.val?`<div style="font-size:13px;font-weight:500">${esc(C.val)}</div>`:''}<div style="font-size:13px;font-weight:500">boranutrition.com.br</div></div>
   ${withQr?`<div class="qr">${qrSvg(waLink(a,p))}<p>Receba no WhatsApp</p></div>`:''}
   <div class="foot">${esc(R.txt.rotulo)} ${esc(R.txt.aviso)}</div>${C.valid?'':'<div class="draft">RASCUNHO · EM VALIDAÇÃO</div>'}</div>`;
