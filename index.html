@@ -2521,6 +2521,7 @@ const R = {
     sensivel:'Estômago sensível: goles pequenos e frequentes.',
     depoisAgua:'Beba água nas horas seguintes.',
     depoisFluy:'Se suou muito: 1 sachê de FLUY.',
+    whey:'Proteína: 1 dose de PRIME WHEY (30 g = 21 g de proteínas) ou SPORT WHEY (40 g = 20 g de proteínas) em 200 ml de água.',
     primeiraVez:'Primeira vez com carbo na prova: comece com goles pequenos.',
     softflask:'Leve o FLUY já diluído na garrafa soft flask. Se der, congele na véspera.',
     creadisc:'Treinos: CREADISC, 2 pastilhas = 3.300 mg de creatina. A creatina auxilia no aumento do desempenho físico durante exercícios repetidos de curta duração e alta intensidade.',
@@ -2634,12 +2635,13 @@ function plan(a){
   const g=n?Math.max(1,Math.round(n*R.fluyCarbo/((R.gelCarbo[0]+R.gelCarbo[1])/2))):0;
   if(n)durante.push(`FLUY no lugar do gel: ${n} sachê${n>1?'s':''}, aos ${times.map(t=>(t<60?t+' min':(t%60?Math.floor(t/60)+'h'+String(t%60).padStart(2,'0'):t/60+'h'))+` (km ${Math.max(1,Math.round(t/dur*P.km))})`).join(', ').replace(/, ([^,]*)$/,' e $1')}.`,`Somando: ${n*R.fluyCarbo} g de carboidratos e ${(n*R.fluySodio).toLocaleString('pt-BR')} mg de sódio, o carbo de cerca de ${g} ${g>1?'géis comuns':'gel comum'} (${R.gelCarbo[0]} a ${R.gelCarbo[1]} g cada).`);
   if(a.estomago==='sensivel'&&n)durante.push(T.sensivel);
-  const depois=[T.depoisAgua];if(posF)depois.push(T.depoisFluy);
+  const depois=[T.depoisAgua];if(posF)depois.push(T.depoisFluy);depois.push(T.whey);
   const dicas=[];if(n)dicas.push(T.softflask);if(n&&a.carbo==='nunca'&&a.estomago!=='sensivel')dicas.push(T.primeiraVez);
   const total=n+(preF?1:0)+(posF?1:0);
   const kit=[];if(total)kit.push(`FLUY: ${total} sachê${total>1?'s':''} na prova (a caixa tem ${R.fluyPorCaixa}).`);
   if(n)kit.push('Squeeze Soft Flask BORA 500 ml para levar o FLUY.');
   if(a.cafe==='sim')kit.push('VÂMO 2.0: 1 dose antes da largada.');
+  kit.push('PRIME WHEY ou SPORT WHEY para depois da prova.');
   if(a.obj!=='completar')kit.push(T.creadisc);
   const objT={completar:'completar bem',melhorar:'melhorar seu tempo',recorde:'bater seu recorde'}[a.obj];
   const climaT={frio:'frio',ameno:'ameno',calor:'calor',muito:'muito calor'}[a.clima];
