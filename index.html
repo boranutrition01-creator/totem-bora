@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Totem estratégia de prova BORA</title>
-<meta name="claude:search" content="Totem de tablet para stand de evento de corrida: a pessoa faz um cadastro rápido, responde perguntas de toque sobre a prova, o clima e quanto transpira, e recebe uma estratégia de hidratação e carboidrato em formato de cupom térmico, com QR para WhatsApp e impressão em bobina de 58 ou 80 mm. Parece um quiz de quiosque com recibo impresso.">
+<meta name="claude:search" content="Totem de tablet para stand de evento de corrida: a pessoa faz um cadastro rápido, responde perguntas de toque sobre a prova, o clima e quanto transpira, e recebe uma estratégia de hidratação e carboidrato em formato de cupom térmico, com QR para a loja online e impressão em bobina de 58 ou 80 mm. Parece um quiz de quiosque com recibo impresso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap" rel="stylesheet">
 <style>
@@ -104,7 +104,7 @@ label.f span{color:var(--mut);font-weight:500}
     <div class="hero">
       <div>
         <h1>Monte sua estratégia de hidratação e carboidrato para a prova.</h1>
-        <p class="sub">8 perguntas de toque, menos de 1 minuto. No final você leva o plano impresso e recebe no WhatsApp e no e-mail.</p>
+        <p class="sub">8 perguntas de toque, menos de 1 minuto. No final você leva o plano impresso e recebe por e-mail.</p>
         <button class="big" id="go">Bora montar</button>
       </div>
       <div class="art"><img id="mascot" src="mascote.png" alt="" onerror="this.remove()"><div class="strip" aria-hidden="true"><div class="c t">BORA</div><div class="c">ESTRATÉGIA DE PROVA</div><div class="h">ANTES</div><ul><li>Água e FLUY</li></ul><div class="h">DURANTE</div><ul><li>Goles a cada 15 min</li><li>FLUY aos 20 e 40 min</li></ul><div class="h">DEPOIS</div><ul><li>Água à vontade</li></ul><div class="cup">SEU CUPOM AQUI</div></div></div>
@@ -142,7 +142,7 @@ label.f span{color:var(--mut);font-weight:500}
       <div id="receipt"></div>
       <div class="side">
         <button class="big" id="printBtn">Imprimir meu plano</button>
-        <div class="qr"><div id="qrBox"></div><p><b>Aponte a câmera do celular</b> e envie a mensagem: o plano fica salvo no seu WhatsApp.</p></div>
+        <div class="qr"><div id="qrBox"></div><p><b>Aponte a câmera do celular</b> para abrir a loja BORA e comprar seus produtos depois.</p></div>
         <p class="note" id="mailNote"></p>
         <button class="ghost" id="newBtn">Novo atendimento</button>
       </div>
@@ -162,7 +162,7 @@ label.f span{color:var(--mut);font-weight:500}
       <div class="form">
         <label class="f">Cupom impresso<input id="aCupom" placeholder="deixe vazio até o Diego aprovar"></label>
         <label class="f">Validade do cupom<input id="aVal" placeholder="ex.: válido até 10/01/2027"></label>
-        <label class="f">WhatsApp da Bora (só dígitos)<input id="aWa" inputmode="numeric"></label>
+        <label class="f">Link da loja no QR<input id="aLoja" inputmode="url"></label>
         <label class="f">Nome do evento no topo<input id="aEv"></label>
         <label class="chk full"><input type="checkbox" id="aMail"><span>A planilha já envia o e-mail automático (Apps Script ativo)</span></label>
         <label class="chk full"><input type="checkbox" id="aValid"><span>Textos validados pela Dra. Aline (tira a marca RASCUNHO)</span></label>
@@ -2542,7 +2542,7 @@ const QS = [
 const UFS='SP AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SE TO'.split(' ');
 const FIELDS=['nome','sobrenome','whats','email','cidade','uf','insta','consent','idade','prova','tempo','clima','suor','carbo','estomago','cafe','obj','plano'];
 const FLABEL=['Nome','Sobrenome','WhatsApp','E-mail','Cidade','Estado','Instagram','Consentimento','Idade','Prova','Tempo previsto','Temperatura','Quanto transpira','Carbo em prova','Estômago','Cafeína','Objetivo','Estratégia (texto)'];
-const DEF={link:'',ids:[],vals:{},cupom:'',val:'',wa:'5511955027527',ev:'São Silvestre 2026',mail:false,valid:false,mode:'rawbt',paper:'80',
+const DEF={link:'',ids:[],vals:{},cupom:'',val:'',loja:'https://boranutrition.com.br/?utm_source=totem&utm_medium=qr&utm_campaign=sao-silvestre-2026',ev:'São Silvestre 2026',mail:false,valid:false,mode:'rawbt',paper:'80',
   consentTxt:'Autorizo a Bora Nutrition a guardar meus dados e a me enviar ofertas e conteúdos por WhatsApp e e-mail. Posso cancelar quando quiser respondendo SAIR ou pelo link do e-mail.',
   idadeTxt:'Tenho 19 anos ou mais.'};
 
@@ -2586,7 +2586,7 @@ function checkCad(){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))bad.push('email');
   bad.forEach(id=>$(id).classList.add('bad'));
   let msg=bad.length?(bad.includes('whats')?'Confira o WhatsApp: DDD + 9 dígitos. ':'')+(bad.includes('email')?'Confira o e-mail. ':'')+(bad.some(b=>b==='nome'||b==='sobrenome')?'Preencha nome e sobrenome.':''):'';
-  if(!msg&&!$('consent').checked)msg='Marque a autorização para receber a estratégia por WhatsApp e e-mail.';
+  if(!msg&&!$('consent').checked)msg='Marque a autorização para receber a estratégia por e-mail.';
   if(!msg&&!$('idade').checked)msg='A estratégia é só para maiores de 19 anos.';
   $('cadErr').textContent=msg;if(msg)return false;
   const cap=s=>s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
@@ -2654,7 +2654,7 @@ function receiptHTML(a,p,withQr){
   <div class="h">ANTES</div>${L(p.antes)}<div class="h">DURANTE</div>${L(p.durante)}<div class="h">DEPOIS</div>${L(p.depois)}
   ${p.dicas.length?`<div class="h">DICAS</div>${L(p.dicas)}`:''}${p.kit.length?`<div class="h">SEU KIT</div>${L(p.kit)}`:''}
   <div class="cup">${C.cupom?`CUPOM ${esc(C.cupom)}`:'CUPOM: A DEFINIR'}${C.val?`<div style="font-size:13px;font-weight:500">${esc(C.val)}</div>`:''}<div style="font-size:13px;font-weight:500">boranutrition.com.br</div></div>
-  ${withQr?`<div class="qr">${qrSvg(waLink(a,p))}<p>Receba no WhatsApp</p></div>`:''}
+  ${withQr?`<div class="qr">${qrSvg(shopLink())}<p>Compre na loja BORA</p></div>`:''}
   <div class="foot">${esc(R.txt.rotulo)} ${esc(R.txt.aviso)}</div>${C.valid?'':'<div class="draft">RASCUNHO · EM VALIDAÇÃO</div>'}</div>`;
 }
 function planText(a,p,w){
@@ -2669,10 +2669,7 @@ function planText(a,p,w){
   wrap(R.txt.rotulo+' '+R.txt.aviso);if(!C.valid)out.push('','RASCUNHO - EM VALIDACAO');
   return out.join('\n');
 }
-function waLink(a,p){
-  const m=`Oi, BORA! Minha estratégia: ${p.prova}, ${p.faixa}, ${p.climaT}.\nDurante: ${p.durante.filter(x=>!x.startsWith('Somando')).join(' ')}`+(C.cupom?`\nCupom: ${C.cupom}`:'');
-  return `https://wa.me/${digits(C.wa)}?text=${encodeURIComponent(m)}`;
-}
+function shopLink(){return C.loja||DEF.loja}
 function qrSvg(url){try{const q=qrcode(0,'L');q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return '<p>QR indisponível.</p>'}}
 
 let last=null;
@@ -2682,7 +2679,7 @@ function result(){
   $('resT').textContent=`${A.nome}, sua estratégia está pronta.`;
   $('resS').textContent=`${p.prova}, ${p.faixa}, ${p.climaT}. Objetivo: ${p.objT}.`;
   $('receipt').innerHTML=receiptHTML(A,p,false);
-  $('qrBox').innerHTML=qrSvg(waLink(A,p));
+  $('qrBox').innerHTML=qrSvg(shopLink());
   $('mailNote').textContent=C.mail?`Também enviamos para ${A.email} em alguns minutos.`:'';
   $('printBtn').hidden=C.mode==='none';
   save(A,p);show('s-res');idle();
@@ -2728,7 +2725,7 @@ let taps=0,tapT;$('logo').onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout
 if(location.hash==='#admin')setTimeout(openAdmin,0);
 function openAdmin(){
   $('nav').hidden=true;step=0;bar();
-  $('aLink').value=C.link;$('aCupom').value=C.cupom;$('aVal').value=C.val;$('aWa').value=C.wa;$('aEv').value=C.ev;$('aMail').checked=C.mail;$('aValid').checked=C.valid;$('aMode').value=C.mode;$('aPaper').value=C.paper;
+  $('aLink').value=C.link;$('aCupom').value=C.cupom;$('aVal').value=C.val;$('aLoja').value=C.loja||DEF.loja;$('aEv').value=C.ev;$('aMail').checked=C.mail;$('aValid').checked=C.valid;$('aMode').value=C.mode;$('aPaper').value=C.paper;
   drawMap(C.ids,C.vals);count();show('admin');
 }
 function parseLink(s){
@@ -2742,7 +2739,7 @@ $('aParse').onclick=()=>{const r=parseLink($('aLink').value);if(!r||!r.ids.lengt
   C._tmp=r;drawMap(r.ids,r.vals);$('aParseMsg').textContent=`${r.ids.length} de ${FIELDS.length} perguntas lidas.`+(r.ids.length!==FIELDS.length?' Responda todas e marque as caixas.':'')};
 $('aSave').onclick=()=>{
   if(C._tmp){C.link=C._tmp.base;C.ids=C._tmp.ids;C.vals={7:C._tmp.vals[7],8:C._tmp.vals[8]};delete C._tmp}
-  Object.assign(C,{cupom:$('aCupom').value.trim().toUpperCase(),val:$('aVal').value.trim(),wa:digits($('aWa').value),ev:$('aEv').value.trim(),mail:$('aMail').checked,valid:$('aValid').checked,mode:$('aMode').value,paper:$('aPaper').value});
+  Object.assign(C,{cupom:$('aCupom').value.trim().toUpperCase(),val:$('aVal').value.trim(),loja:($('aLoja').value.trim()||DEF.loja),ev:$('aEv').value.trim(),mail:$('aMail').checked,valid:$('aValid').checked,mode:$('aMode').value,paper:$('aPaper').value});
   const {_tmp,...keep}=C;store.set('cfg',keep);applyCfg();toast('Configuração salva neste tablet.');
 };
 $('aBack').onclick=()=>{history.replaceState(null,'',location.pathname);reset()};
