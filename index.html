@@ -2647,13 +2647,15 @@ function plan(a){
   const climaT={frio:'frio',ameno:'ameno',calor:'calor',muito:'muito calor'}[a.clima];
   return {prova:P.nome,faixa:f[0],climaT,objT,antes,durante,depois,dicas,kit,n};
 }
+const CARD={site:'boranutrition.com.br',insta:'@bora.nutrition',whats:'(11) 92044-0374'};
 function receiptHTML(a,p,withQr){
   const L=arr=>'<ul>'+arr.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
   return `<div class="strip"><div class="c t">BORA NUTRITION</div><div class="c">ESTRATÉGIA DE PROVA</div>
   <div class="c" style="margin-top:8px"><b>${esc(a.nome)}</b><br>${esc(p.prova)} · ${esc(p.faixa)} · ${esc(p.climaT)}</div>
   <div class="h">ANTES</div>${L(p.antes)}<div class="h">DURANTE</div>${L(p.durante)}<div class="h">DEPOIS</div>${L(p.depois)}
   ${p.dicas.length?`<div class="h">DICAS</div>${L(p.dicas)}`:''}${p.kit.length?`<div class="h">SEU KIT</div>${L(p.kit)}`:''}
-  <div class="cup">${C.cupom?`CUPOM ${esc(C.cupom)}`:'CUPOM: A DEFINIR'}${C.val?`<div style="font-size:13px;font-weight:500">${esc(C.val)}</div>`:''}<div style="font-size:13px;font-weight:500">boranutrition.com.br</div></div>
+  <div class="cup">${C.cupom?`CUPOM ${esc(C.cupom)}`:'CUPOM: A DEFINIR'}${C.val?`<div style="font-size:13px;font-weight:500">${esc(C.val)}</div>`:''}</div>
+  <div class="c" style="margin-top:10px;border-top:1px dashed currentColor;padding-top:8px"><b>FALE COM A BORA</b><br>Site: ${esc(CARD.site)}<br>Instagram: ${esc(CARD.insta)}<br>WhatsApp: ${esc(CARD.whats)}</div>
   ${withQr?`<div class="qr">${qrSvg(shopLink())}<p>Compre na loja BORA</p></div>`:''}
   <div class="foot">${esc(R.txt.rotulo)} ${esc(R.txt.aviso)}</div>${C.valid?'':'<div class="draft">RASCUNHO · EM VALIDAÇÃO</div>'}</div>`;
 }
@@ -2665,7 +2667,8 @@ function planText(a,p,w){
   wrap(`${a.nome} ${a.sobrenome}`);wrap(`${p.prova} | ${p.faixa} | ${p.climaT}`);wrap(`Objetivo: ${p.objT}`);
   for(const [h,arr] of [['ANTES',p.antes],['DURANTE',p.durante],['DEPOIS',p.depois],['DICAS',p.dicas],['SEU KIT',p.kit]]){if(!arr.length)continue;if(rule)out.push(rule);out.push(h);arr.forEach(x=>wrap('- '+x))}
   if(rule)out.push(rule);
-  out.push(C.cupom?`CUPOM: ${C.cupom}`:'CUPOM: a definir');if(C.val)wrap(C.val);out.push('boranutrition.com.br','');
+  out.push(C.cupom?`CUPOM: ${C.cupom}`:'CUPOM: a definir');if(C.val)wrap(C.val);
+  if(rule)out.push(rule);out.push(center('FALE COM A BORA'),center('Site: '+CARD.site),center('Instagram: '+CARD.insta),center('WhatsApp: '+CARD.whats));if(rule)out.push(rule);out.push('');
   wrap(R.txt.rotulo+' '+R.txt.aviso);if(!C.valid)out.push('','RASCUNHO - EM VALIDACAO');
   return out.join('\n');
 }
