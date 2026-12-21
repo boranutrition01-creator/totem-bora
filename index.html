@@ -2723,6 +2723,14 @@ $('printBtn').onclick=()=>last&&doPrint(last.a,last.p);
 /* ---------- configuração ---------- */
 let taps=0,tapT;$('logo').onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,2500);if(taps>=5){taps=0;openAdmin()}};
 if(location.hash==='#admin')setTimeout(openAdmin,0);
+/* link de configuração: totem-bora/#form=<link preenchido codificado> grava o formulário neste tablet */
+if(location.hash.indexOf('#form=')===0)setTimeout(()=>{
+  let raw=location.hash.slice(6);try{raw=decodeURIComponent(raw)}catch(e){}
+  const r=parseLink(raw);history.replaceState(null,'',location.pathname);
+  if(!r||r.ids.length!==FIELDS.length)return toast('Link do formulário incompleto. Configure tocando 5 vezes no logo.',6000);
+  C.link=r.base;C.ids=r.ids;C.vals={7:r.vals[7],8:r.vals[8]};
+  const {_tmp,...keep}=C;store.set('cfg',keep);applyCfg();toast('Formulário do cadastro configurado neste tablet.',6000);
+},0);
 function openAdmin(){
   $('nav').hidden=true;step=0;bar();
   $('aLink').value=C.link;$('aCupom').value=C.cupom;$('aVal').value=C.val;$('aLoja').value=C.loja||DEF.loja;$('aEv').value=C.ev;$('aMail').checked=C.mail;$('aValid').checked=C.valid;$('aMode').value=C.mode;$('aPaper').value=C.paper;
