@@ -2526,7 +2526,7 @@ const R = {
     softflask:'Leve o FLUY já diluído na garrafa soft flask. Se der, congele na véspera.',
     creadisc:'Treinos: CREADISC, 2 pastilhas = 3.300 mg de creatina. A creatina auxilia no aumento do desempenho físico durante exercícios repetidos de curta duração e alta intensidade.',
     rotulo:'Consuma conforme o rótulo.',
-    aviso:'Sugestão geral para adultos saudáveis. Não substitui orientação individual de nutricionista.'
+    aviso:'Esta estratégia é uma sugestão geral para adultos saudáveis. Qualquer decisão definitiva de estratégia deve ser validada com o seu nutricionista ou profissional médico.'
   }
 };
 const QS = [
@@ -2650,7 +2650,7 @@ function plan(a){
 const CARD={site:'boranutrition.com.br',insta:'@bora.nutrition',whats:'(11) 92044-0374'};
 function receiptHTML(a,p,withQr){
   const L=arr=>'<ul>'+arr.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
-  return `<div class="strip"><div class="c t">BORA NUTRITION</div><div class="c">ESTRATÉGIA DE PROVA</div>
+  return `<div class="strip"><div class="c t">BORA NUTRITION</div><div class="c">SUGESTÃO DE ESTRATÉGIA DE PROVA</div>
   <div class="c" style="margin-top:8px"><b>${esc(a.nome)}</b><br>${esc(p.prova)} · ${esc(p.faixa)} · ${esc(p.climaT)}</div>
   <div class="h">ANTES</div>${L(p.antes)}<div class="h">DURANTE</div>${L(p.durante)}<div class="h">DEPOIS</div>${L(p.depois)}
   ${p.dicas.length?`<div class="h">DICAS</div>${L(p.dicas)}`:''}${p.kit.length?`<div class="h">SEU KIT</div>${L(p.kit)}`:''}
@@ -2663,7 +2663,7 @@ function planText(a,p,w){
   const out=[];const wrap=(s,ind='')=>{if(!w)return out.push(ind+s);let line=ind;for(const word of s.split(' ')){if((line+word).length>w&&line.trim()){out.push(line.trimEnd());line='  '+word+' '}else line+=word+' '}out.push(line.trimEnd())};
   const center=s=>w?' '.repeat(Math.max(0,Math.floor((w-s.length)/2)))+s:s;
   const rule=w?'-'.repeat(w):'';
-  out.push(center('BORA NUTRITION'),center('ESTRATEGIA DE PROVA'),'');
+  out.push(center('BORA NUTRITION'),center('SUGESTAO DE ESTRATEGIA DE PROVA'),'');
   wrap(`${a.nome} ${a.sobrenome}`);wrap(`${p.prova} | ${p.faixa} | ${p.climaT}`);wrap(`Objetivo: ${p.objT}`);
   for(const [h,arr] of [['ANTES',p.antes],['DURANTE',p.durante],['DEPOIS',p.depois],['DICAS',p.dicas],['SEU KIT',p.kit]]){if(!arr.length)continue;if(rule)out.push(rule);out.push(h);arr.forEach(x=>wrap('- '+x))}
   if(rule)out.push(rule);
