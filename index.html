@@ -2665,10 +2665,10 @@ function planText(a,p,w){
   const rule=w?'-'.repeat(w):'';
   out.push(center('BORA NUTRITION'),center('SUGESTAO DE ESTRATEGIA DE PROVA'),'');
   wrap(`${a.nome} ${a.sobrenome}`);wrap(`${p.prova} | ${p.faixa} | ${p.climaT}`);wrap(`Objetivo: ${p.objT}`);
-  for(const [h,arr] of [['ANTES',p.antes],['DURANTE',p.durante],['DEPOIS',p.depois],['DICAS',p.dicas],['SEU KIT',p.kit]]){if(!arr.length)continue;if(rule)out.push(rule);out.push(h);arr.forEach(x=>wrap('- '+x))}
-  if(rule)out.push(rule);
+  for(const [h,arr] of [['ANTES',p.antes],['DURANTE',p.durante],['DEPOIS',p.depois],['DICAS',p.dicas],['SEU KIT',p.kit]]){if(!arr.length)continue;out.push(rule);out.push(h);arr.forEach(x=>wrap('- '+x))}
+  out.push(rule);
   out.push(C.cupom?`CUPOM: ${C.cupom}`:'CUPOM: a definir');if(C.val)wrap(C.val);
-  if(rule)out.push(rule);out.push(center('FALE COM A BORA'),center('Site: '+CARD.site),center('Instagram: '+CARD.insta),center('WhatsApp: '+CARD.whats));if(rule)out.push(rule);out.push('');
+  out.push(rule);out.push(center('FALE COM A BORA'),center('Site: '+CARD.site),center('Instagram: '+CARD.insta),center('WhatsApp: '+CARD.whats));out.push(rule);out.push('');
   wrap(R.txt.rotulo+' '+R.txt.aviso);if(!C.valid)out.push('','RASCUNHO - EM VALIDACAO');
   return out.join('\n');
 }
